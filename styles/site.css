@@ -64,13 +64,13 @@ main { display: grid; gap: 28px; padding: 28px 0; }
 .self p { margin-top: 6px; font-weight: 700; }
 .projects { display: grid; gap: 20px; scroll-margin-top: 20px; }
 .projects > h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 14px; background: var(--tone); transition: transform .2s ease, box-shadow .2s ease; }
 .card:hover { transform: translate(-4px, -4px); box-shadow: 11px 11px 0 var(--shadow); }
 .card-media { aspect-ratio: 16 / 10; overflow: hidden; border: 3px solid var(--ink); border-radius: var(--r-md); background: var(--ink); }
 .card-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-copy { display: grid; gap: 6px; padding: 0 8px; }
-.card h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+.card h3 { font-size: 1.6rem; }
 /* The title link covers the card, so the whole card is clickable. */
 .card h3 a:focus-visible { outline: 0; }
 .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
@@ -93,6 +93,8 @@ main { display: grid; gap: 28px; padding: 28px 0; }
 .bolt { --game-bg: #150b16; --game-text: #ffe6b7; --game-accent: #ff9a4d; --game-on-accent: #111; --display: "UnifrakturCook", serif; }
 .doomsday { --game-bg: #17151b; --game-text: #d8cfb8; --game-accent: #c4161f; --game-on-accent: #fff; --display: "Grenze Gotisch", serif; }
 
+.refresh { --game-bg: #efe7d3; --game-text: #1c1a16; --game-accent: #c4382e; --game-on-accent: #fff; --display: "Cormorant Garamond", serif; }
+
 .stage { position: relative; min-height: min(74vh, 700px); display: grid; align-content: end; justify-items: start; gap: 14px; padding: clamp(20px, 4vw, 48px); overflow: hidden; color: #fff; background: #000; }
 .stage > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgb(0 0 0 / .78)); }
@@ -100,6 +102,19 @@ main { display: grid; gap: 28px; padding: 28px 0; }
 .stage h1 { font: 700 clamp(4rem, 14vw, 11rem)/.8 var(--display); letter-spacing: -.01em; }
 .stage .long { font-size: clamp(3.2rem, 10vw, 8rem); }
 .stage p { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; }
+
+/* Refresh is ink on paper: dark text above a landscape that sits along the bottom. */
+.refresh .stage { align-content: start; justify-items: center; text-align: center; color: #1c1a16; background: #e5dcc5; }
+.refresh .stage::after { content: none; }
+.refresh .stage .ink { position: absolute; z-index: 0; left: 0; bottom: 0; width: 100%; min-height: 45%; object-fit: cover; object-position: right bottom; mask-image: linear-gradient(transparent, #000 30%); }
+.refresh .stage .award { font-size: 1rem; }
+.seal { display: inline-block; padding: .22em .16em; border-radius: .2em; background: var(--game-accent); color: #fff; font: 700 .2em/1.05 "Songti SC", "Noto Serif CJK SC", SimSun, serif; writing-mode: vertical-rl; vertical-align: .9em; rotate: 4deg; }
+/* Frames match the recordings' shape, so the app window is never cropped. */
+.refresh .clips .clip { aspect-ratio: 16 / 10; }
+.refresh .clips .still { aspect-ratio: auto; }
+.refresh .clip:hover video { scale: none; }
+.clip img { display: block; width: 100%; height: auto; }
+.credit { text-align: center; font-weight: 700; }
 
 .ticker { width: 100vw; margin-inline: calc(50% - 50vw); overflow: hidden; padding: 12px 0; border-block: 3px solid #000; background: var(--game-accent); color: var(--game-on-accent); rotate: -1.2deg; scale: 1.02; }
 .ticker div { display: flex; width: max-content; animation: ticker 28s linear infinite; }
@@ -114,13 +129,14 @@ main { display: grid; gap: 28px; padding: 28px 0; }
 .clip:hover video { scale: 1.03; }
 .clip figcaption { position: absolute; right: 16px; top: 16px; padding: 7px 14px; border: 3px solid #111; border-radius: var(--r-pill); background: #fff; color: #111; font-weight: 900; font-size: .9rem; line-height: 1.1; }
 
-@media (max-width: 900px) {
-  .cards { grid-template-columns: 1fr; }
+@media (max-width: 1100px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .clips { gap: 18px; }
 }
 @media (max-width: 640px) {
   :root { --r-lg: 26px; --r-md: 18px; }
   main, .site-footer { width: calc(100% - 32px); }
+  .cards { grid-template-columns: 1fr; }
   main { gap: 22px; padding: 22px 0; }
   .hero, .card, .clip, .demo { box-shadow: 5px 5px 0 var(--shadow); }
   .clip, .clip.wide, .clip.third { grid-column: span 6; aspect-ratio: 16 / 10; }
