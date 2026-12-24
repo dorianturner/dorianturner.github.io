@@ -3,15 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Slice: a percentile-aware profiler for one C++ function.">
   <title>Slice — Dorian Turner</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;family=DM+Sans:wght@500;700;900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/site.css">
-  <link rel="stylesheet" href="../styles/neo.css">
-  <link rel="stylesheet" href="../styles/widgets.css">
-  <link rel="stylesheet" href="../styles/neo-layout.css">
+  <script src="../js/site.js" defer></script>
 </head>
-<body class="slice-demo-page">
-  <main class="project-main slice-demo-main"><div id="project-app"></div></main>
-  <script src="../js/projects/slice.js"></script><script src="../js/widgets/slice.js"></script><script src="../js/project-page.js"></script>
+<body>
+  <main>
+    <a class="button back" href="../index.html">← Side Projects</a>
+
+    <section class="intro">
+      <h1>Slice</h1>
+      <p>A focused profiler for one question: what does the call stack look like during the slowest executions of one C++ function?</p>
+      <div class="buttons"><a class="button" href="https://github.com/dorianturner/slice" target="_blank" rel="noopener noreferrer">Git ↗</a></div>
+    </section>
+    <div class="demo"><iframe id="slice-demo" src="../assets/slice/bimodal.html" title="Interactive Slice profiler demo using a bimodal workload"></iframe></div>
+  </main>
+
+  <script src="../js/slice.js"></script>
+  <footer class="site-footer"><span>Dorian Turner</span><span>2026</span></footer>
 </body>
 </html>
